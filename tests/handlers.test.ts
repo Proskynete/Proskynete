@@ -125,9 +125,10 @@ describe('handlerGetLatestInstagramImages', () => {
 	});
 
 	// GitHub underlines whitespace inside a link as a dash between the images.
-	it('leaves no whitespace inside or between the links', () => {
+	it('separates the links with non-breaking spaces and no other whitespace', () => {
 		const output = handlerGetLatestInstagramImages([image(1), image(2)]);
 		expect(output).not.toMatch(/>\s|\s</);
+		expect(output.match(/<\/a>&nbsp;&nbsp;<a /g)).toHaveLength(1);
 	});
 });
 

@@ -247,7 +247,9 @@ export const handlerGetLatestInstagramImages = (images: InstagramImagesResponse[
 					clearLineBreak(description),
 				)}' height='225' /></a>`,
 		)
-		.join('');
+		// The gap goes between the links, never inside one, and is non-breaking
+		// so the images stay on a single line.
+		.join('&nbsp;&nbsp;');
 
 /**
  * Fetches the live metadata for the curated featured repositories.
