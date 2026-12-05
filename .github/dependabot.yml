@@ -13,6 +13,11 @@ updates:
       npm:
         patterns: ['*']
         update-types: ['minor', 'patch']
+    # @types/node follows the Node runtime (24.x in engines, .nvmrc and the
+    # workflow): a newer major would type APIs that do not exist at runtime.
+    ignore:
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
 
   - package-ecosystem: github-actions
     directory: /
