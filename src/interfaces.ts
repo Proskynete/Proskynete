@@ -4,36 +4,15 @@ export interface Article {
 	pubDate: string;
 }
 
-type OVERALL_EXPERIENCE = 'Exceeds expectations' | 'Meets expectations' | 'Needs improvement';
-type RELEVANT_KEYWORDS =
-	| 'Technically competent'
-	| 'Amazing problem solver'
-	| 'Very motivational'
-	| 'Great communicator'
-	| 'Positive attitude'
-	| 'Tactful'
-	| 'Approachable'
-	| 'Professional';
-
 type ContentType = 'feed' | 'carousel_container' | 'clips';
 
-interface RelevantKeywords {
-	id: number;
-	description: string | null;
-	keyword: RELEVANT_KEYWORDS;
-}
-
+/** One review from `GET /users/review`; only the fields the README renders. */
 export interface GetCommentFromADPListResponse {
-	id: number;
 	review: string;
-	date_reviewed: string;
-	overall_experience: OVERALL_EXPERIENCE;
-	relevant_keywords: RelevantKeywords[];
-	reviewed_by: {
+	/** Epoch milliseconds. */
+	createdOn: number;
+	reviewedByUser: {
 		name: string;
-		slug: string;
-		identity_type: string;
-		employer: string;
 	};
 }
 

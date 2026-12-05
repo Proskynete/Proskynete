@@ -188,12 +188,9 @@ describe('wrapText', () => {
 
 describe('handlerRenderAdpListComments', () => {
 	const comment = (n: number, review = `Review ${n}`): GetCommentFromADPListResponse => ({
-		id: n,
 		review,
-		date_reviewed: '2024-05-29T16:00:00.000Z',
-		overall_experience: 'Exceeds expectations',
-		relevant_keywords: [],
-		reviewed_by: { name: `Mentee ${n}`, slug: '', identity_type: '', employer: '' },
+		createdOn: Date.parse('2024-05-29T16:00:00.000Z'),
+		reviewedByUser: { name: `Mentee ${n}` },
 	});
 
 	it('quotes the review and signs it with name and date', () => {

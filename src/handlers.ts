@@ -70,7 +70,7 @@ export const wrapText = (text: string, width: number): string[] => {
 // Action corre en UTC y una maquina local puede estar en cualquier otra, asi
 // que una misma resena se renderizaba con dias distintos. Se fija a Chile para
 // que el README sea el mismo sin importar donde se genere.
-export const prettyDateFormat = (date: string): string =>
+export const prettyDateFormat = (date: string | number): string =>
 	new Date(date).toLocaleDateString('es-CL', {
 		timeZone: 'America/Santiago',
 		day: 'numeric',
@@ -79,11 +79,11 @@ export const prettyDateFormat = (date: string): string =>
 	});
 
 export const handlerGetAdpListComments = async (url: string) => {
-	const { data } = await axios.get<GetCommentFromADPListResponse[]>(url, {
+	const { data } = await axios.get<{ data: { reviews: GetCommentFromADPListResponse[] } }>(url, {
 		headers: { 'Accept-Encoding': 'gzip,deflate,compress' },
 	});
 
-	return handlerRenderAdpListComments(data);
+	return handlerRenderAdpListComments(data.data.reviews);
 };
 
 /**
@@ -93,12 +93,12 @@ export const handlerGetAdpListComments = async (url: string) => {
 export const handlerRenderAdpListComments = (comments: GetCommentFromADPListResponse[]): string =>
 	comments
 		.slice(0, COUNT.COMMENTS)
-		.map(({ review, reviewed_by, date_reviewed }) =>
+		.map(({ review, reviewedByUser, createdOn }) =>
 			[
 				...wrapText(`"${review}"`, CODE_BLOCK_WIDTH - 2).map(
 					(line, i) => `${i ? ' ' : '>'} ${line}`,
 				),
-				`  — ${reviewed_by.name} · ${prettyDateFormat(date_reviewed)}`,
+				`  — ${reviewedByUser.name} · ${prettyDateFormat(createdOn)}`,
 			].join('\n'),
 		)
 		.join('\n\n');

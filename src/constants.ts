@@ -51,7 +51,7 @@ export const BASE_URL: BaseUrlInterface = {
 	NPM: 'https://www.npmjs.com/package',
 	WEBSITE: 'https://eduardoalvarez.dev',
 	INSTAGRAM_API: 'https://rocketapi-for-developers.p.rapidapi.com/instagram/user/get_media',
-	ADP_LIST: 'https://api2.adplist.org',
+	ADP_LIST: 'https://api.adplist.org',
 	GITHUB_API: 'https://api.github.com',
 };
 
@@ -110,7 +110,7 @@ export const CODE_BLOCK_WIDTH = 80;
 
 export const PERSONAL = {
 	YEAR_OF_BIRTH: '1993-12-24',
-	ADP_USER_ID: 983411,
+	ADP_SLUG: 'eduardo-alvarez',
 	GITHUB_USER: 'Proskynete',
 };
 
@@ -131,5 +131,5 @@ export const FEATURED_REPOSITORIES: string[] = [
 
 export const URLS: UrlsInterface = {
 	RSS: `${BASE_URL.WEBSITE}/rss.xml`,
-	ADP_LIST_COMMENTS: `${BASE_URL.ADP_LIST}/core/review/?user_id=${PERSONAL.ADP_USER_ID}`,
+	ADP_LIST_COMMENTS: `${BASE_URL.ADP_LIST}/users/review?slug=${PERSONAL.ADP_SLUG}&type=mentor&target=for&limit=${COUNT.COMMENTS}`,
 };
