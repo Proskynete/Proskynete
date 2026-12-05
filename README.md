@@ -25,6 +25,11 @@ $ cat voluntariados.txt
 
 ```console
 $ tail -n 3 ~/adplist/reseñas.log
+> "Eduardo tuvo una gran disposición en aclarar mis dudas a lo largo de la
+  sesión, se esforzó por entregarme la mayor cantidad de herramientas posibles,
+  además de que efectivamente lograra resolver todas mis inquietudes. "
+  — Allison Barra · 7 de julio de 2026
+
 > "Una gran mentoría, explica todo muy bien, tiene los conceptos muy claro y
   explica demasiado bien"
   — Carlos Eduardo Palomo Serna · 31 de mayo de 2024
@@ -32,12 +37,6 @@ $ tail -n 3 ~/adplist/reseñas.log
 > "Me gustaría dar las gracias a Eduardo por su orientación, su enfoque
   profesional y su apoyo."
   — Artem Liamichev · 29 de mayo de 2024
-
-> "Muy profesional y con ganas de ayudar, se toma el tiempo de de preparar bien
-  todo el material con las preguntas, tiene muchos conocimientos técnicos y
-  habilidades. Muy simpático además. Saque muchas cosas positivas de esta
-  reunión y me aclaró bastante la pelicula"
-  — Michelle Cifuentes · 22 de mayo de 2024
 ```
 
 <sub><a href="https://adplist.org/widgets/reviews?src=eduardo-alvarez" target="_blank">ver todas las reseñas en ADPList</a></sub>
@@ -47,7 +46,7 @@ $ ls ~/instagram | head -4
 post_01.jpg  post_02.jpg  post_03.jpg  post_04.jpg
 ```
 
-<a href='https://instagram.com/p/DgMJf8TNqKC' target='_blank'><img src='./images/instagram/post_01.jpg' alt='Me armé mi propia terminal en una noche. Se llama Cardumen. Trabajo con 4 o 5 sesiones de Claude Code abiertas, una por proyecto, y cada vez que volvía a una tenía que leerla entera para saber si me estaba esperando o en qué había quedado. Ahora un sidebar me lo dice al tiro: qué sesión trabaja, cuál me espera y desde hace cuánto. Otro panel me muestra en qué paso va, qué me pidió Claude y qué cambió en el código. Y tiene un panel con mi uso real: 157 tareas y 69 horas de agente en 30 días. La empecé a las 21:12 y a las 23:50 estaba lista. Fue rápido porque sabía exactamente lo que quería: primero escribí cada spec en OpenSpec y después Claude Code escribió el código. Está hecha en Rust, ocupa unos 46 MB y Tiburoncín te saluda al abrirla El código es abierto: github.com/Proskynete/cardumen (link en mi perfil) #ClaudeCode #Rust #Programacion #Desarrollo #IA #SpecDrivenDevelopment' width='180' height='180' /></a><a href='https://instagram.com/p/DfF8mjIzKRS' target='_blank'><img src='./images/instagram/post_02.jpg' alt='Cuando nos escribes, te responde quien hace el trabajo. Sin intermediarios. La misma persona que escribe el código diseña las pantallas y contesta tus correos. #emprendimiento #softwareamedida #desarrolladores' width='180' height='180' /></a><a href='https://instagram.com/p/DeK2qCOR-mo' target='_blank'><img src='./images/instagram/post_03.jpg' alt='' width='180' height='180' /></a><a href='https://instagram.com/p/Dd7hOgblIDd' target='_blank'><img src='./images/instagram/post_04.jpg' alt='Y creo que el cambio más incómodo es que escribir mejor código deja de ser suficiente. En el carrusel les cuento cómo me ha tocado mirar la seniority desde cosas bien concretas, como un pull request que puede ayudar a alguien a entender una decisión, o puede convertirse en una forma elegante de decir "yo sé más que tú" (y ahí, creo y sin miedo a equivocarme, aún no hemos aprendido nada). Spoiler: crecer también es soltar un poco, decidir cuando la conversación queda abierta y aceptar que calidad no siempre significa perfección 🫣 Desliza y guárdalo si te sirve para tu próximo co-review. https://eduardoalvarez.dev/articles/cuando-ser-bueno-escribiendo-codigo-ya-no-alcanza #DesarrolloWeb #Software #Programacion' width='180' height='180' /></a>
+<a href='https://instagram.com/p/DghmchjiI8r' target='_blank'><img src='./images/instagram/post_01.jpg' alt='En 1995, Netscape y Sun Microsystems hicieron público, en un comunicado conjunto, un lenguaje de scripting pensado para la web, y creo que a varios de nosotros nos cuesta mirar esa fecha sin pensar en todo lo que terminó pasando después (para bien y también para esos momentos donde uno mira el console.log como si fuera una respuesta espiritual). 31 años después, seguimos escribiendo JavaScript en proyectos chicos, productos grandes, cursos, experimentos y cosas que probablemente empezaron como "solo voy a probar esto un rato". ¿Cuál fue tu primer recuerdo con JavaScript? 🫶 #JavaScript #DesarrolloWeb #Programación' width='180' height='180' /></a><a href='https://instagram.com/p/DgYl0iwiIKL' target='_blank'><img src='./images/instagram/post_02.jpg' alt='Y lo más incómodo fue que, al principio, todo se veía como un problema de infraestructura. En el carrusel cuento cómo una aplicación empezó a caer, cómo duplicar pods ayudó solo un rato, y cómo terminamos mirando un endpoint que permitía pedir 20 páginas de 500 registros, casi 10 mil datos por recorrido (sí, desde un cliente interno y con una API permitida). La parte que más me quedó dando vueltas es esta: la IA no creó esa deuda, solo la recorrió más rápido de lo que nosotros imaginábamos. Desliza y guárdalo si estás revisando límites, headers u origin en tus APIs 👀 https://eduardoalvarez.dev/articles/la-aplicacion-estaba-caida #DesarrolloWeb #APIs #InteligenciaArtificial' width='180' height='180' /></a><a href='https://instagram.com/p/DgYWyJLJfqy' target='_blank'><img src='./images/instagram/post_03.jpg' alt='🎂 ¡Feliz cumpleaños, ChatGPT! Un 30 de noviembre de 2022, OpenAI presentó ChatGPT al mundo. Cuatro años después, es increíble pensar en cuánto ha cambiado nuestra forma de aprender, programar, trabajar y crear. Lo que comenzó como una conversación con una IA terminó convirtiéndose en parte de nuestro día a día. Todavía estamos descubriendo sus posibilidades, aprendiendo de sus limitaciones y cuestionando nuestra forma de trabajar con ella. Hoy, junto a Tiburoncín, celebramos estos cuatro años de preguntas, respuestas y nuevas ideas. 🦈💙 Y tú, ¿recuerdas qué fue lo primero que le preguntaste a ChatGPT? #ChatGPT #OpenAI #InteligenciaArtificial #IA #Tecnología #Tiburoncín' width='180' height='180' /></a><a href='https://instagram.com/p/DgVyImttZqc' target='_blank'><img src='./images/instagram/post_04.jpg' alt='¿Tu contexto se llena de archivos que no necesitas? Pasa porque Claude se queda con todo lo que lee. Un subagente trabaja en su propio contexto, lee lo que tiene que leer y a la conversación principal le devuelve solo un resumen. Pueden ser varios a la vez. Crear uno es un archivo en .claude/agents con un nombre, una descripción y, si quieres, las herramientas que puede usar. Mi regla: si no necesito ver cómo lo encontró, lo mando a un subagente. Parte 1 de «Claude profesional». En el próximo: qué es un MCP y cómo Claude se conecta con tus herramientas. #ClaudeCode #AgentesDeIA #IA #Programacion #DesarrolloDeSoftware' width='180' height='180' /></a>
 
 <sub><a href="https://instagram.com/eduardo_alvarez.dev" target="_blank">ver más en Instagram</a></sub>
 
@@ -56,10 +55,10 @@ $ ls -t ~/blog | head -5
 5 artículos
 ```
 
+- [La aplicación estaba caída y no era lo que pensaba](https://eduardoalvarez.dev/articles/la-aplicacion-estaba-caida)
 - [Cuando ser bueno escribiendo código ya no alcanza](https://eduardoalvarez.dev/articles/cuando-ser-bueno-escribiendo-codigo-ya-no-alcanza)
 - [Cómo empezar con Spec-Driven Development: guía práctica para quienes vienen de cero](https://eduardoalvarez.dev/articles/como-empezar-con-spec-driven-development-guia-practica-para-quienes-vienen-de-cero)
 - [El agente puede escribir código, pero no puede entender por ti](https://eduardoalvarez.dev/articles/el-agente-puede-escribir-codigo-pero-no-puede-entender-por-ti)
 - [El camino hacia mi primera charla internacional](https://eduardoalvarez.dev/articles/el-camino-hacia-mi-primera-charla-internacional)
-- [La IA no reemplaza tu experiencia. La pone a prueba](https://eduardoalvarez.dev/articles/la-ia-no-reemplaza-tu-experiencia-la-pone-a-prueba)
 
 <sub><a href="https://eduardoalvarez.dev" target="_blank">ver todos los artículos en eduardoalvarez.dev</a></sub>
