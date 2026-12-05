@@ -241,9 +241,11 @@ export const handlerGetLatestInstagramImages = (images: InstagramImagesResponse[
 			({ url, code, description }) =>
 				// No whitespace inside the link: GitHub underlines it as a stray
 				// blue dash between the images.
+				// Only the height is set, so each image keeps its own ratio: posts
+				// are 4:5 and reel covers 9:16. A fixed width squashed them.
 				`<a href='https://instagram.com/p/${code}' target='_blank'><img src='${url}' alt='${clearText(
 					clearLineBreak(description),
-				)}' width='180' height='180' /></a>`,
+				)}' height='225' /></a>`,
 		)
 		.join('');
 

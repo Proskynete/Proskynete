@@ -117,6 +117,13 @@ describe('handlerGetLatestInstagramImages', () => {
 		expect(handlerGetLatestInstagramImages([])).toBe('');
 	});
 
+	// A fixed width and height squashed 4:5 posts and 9:16 reel covers into squares.
+	it('sets only the height so each image keeps its aspect ratio', () => {
+		const output = handlerGetLatestInstagramImages([image(1)]);
+		expect(output).toContain("height='225'");
+		expect(output).not.toContain('width=');
+	});
+
 	// GitHub underlines whitespace inside a link as a dash between the images.
 	it('leaves no whitespace inside or between the links', () => {
 		const output = handlerGetLatestInstagramImages([image(1), image(2)]);
