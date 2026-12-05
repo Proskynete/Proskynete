@@ -63,6 +63,9 @@ export const INSTAGRAM = {
 	// publicacion corresponde cada una, para reutilizarlas si la API falla.
 	FOLDER: 'images/instagram',
 	MANIFEST: 'images/instagram/posts.json',
+	// 4:5, el formato de una publicacion, al doble del tamano en que se muestra.
+	WIDTH: 360,
+	HEIGHT: 450,
 };
 
 export const FILES = {

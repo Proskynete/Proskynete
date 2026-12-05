@@ -22,6 +22,7 @@ import {
 	Item,
 } from './interfaces';
 import dotenv from 'dotenv';
+import sharp from 'sharp';
 
 dotenv.config();
 
@@ -177,6 +178,13 @@ export const handlerGetInstagramImages = async (): Promise<InstagramImagesRespon
 };
 
 /**
+ * Crops an image to the 4:5 of an Instagram post, around its centre. Reel covers
+ * arrive as 9:16 and would render narrower than the posts next to them.
+ */
+export const handlerCropInstagramImage = (image: Buffer): Promise<Buffer> =>
+	sharp(image).resize(INSTAGRAM.WIDTH, INSTAGRAM.HEIGHT).jpeg({ quality: 90 }).toBuffer();
+
+/**
  * Downloads the latest Instagram images into INSTAGRAM.FOLDER and returns them
  * pointing at those local copies, because the CDN URLs the API hands out expire
  * after a few days. It also writes INSTAGRAM.MANIFEST, so the next run can still
@@ -194,7 +202,7 @@ export const handlerSaveInstagramImages = async (
 			images.slice(0, COUNT.IMAGES).map(async (image, i) => {
 				const { data } = await axios.get<ArrayBuffer>(image.url, { responseType: 'arraybuffer' });
 				const file = `${INSTAGRAM.FOLDER}/${instagramFileName(i)}`;
-				await fs.writeFile(file, Buffer.from(data));
+				await fs.writeFile(file, await handlerCropInstagramImage(Buffer.from(data)));
 				return { ...image, url: `./${file}` };
 			}),
 		);
@@ -241,11 +249,11 @@ export const handlerGetLatestInstagramImages = (images: InstagramImagesResponse[
 			({ url, code, description }) =>
 				// No whitespace inside the link: GitHub underlines it as a stray
 				// blue dash between the images.
-				// Only the height is set, so each image keeps its own ratio: posts
-				// are 4:5 and reel covers 9:16. A fixed width squashed them.
+				// Only the height is set, so an image saved before the 4:5 crop
+				// keeps its own ratio instead of being squashed.
 				`<a href='https://instagram.com/p/${code}' target='_blank'><img src='${url}' alt='${clearText(
 					clearLineBreak(description),
-				)}' height='225' /></a>`,
+				)}' height='${INSTAGRAM.HEIGHT / 2}' /></a>`,
 		)
 		// The gap goes between the links, never inside one, and is non-breaking
 		// so the images stay on a single line.

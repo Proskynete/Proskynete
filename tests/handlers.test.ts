@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
 	handlerCountLabel,
+	handlerCropInstagramImage,
 	handlerGetInstagramFileNames,
 	handlerGetLatestInstagramImages,
 	handlerGetTiburoncin,
@@ -12,7 +13,8 @@ import {
 	prettyDateFormat,
 	wrapText,
 } from '../src/handlers';
-import { CODE_BLOCK_WIDTH, COUNT, TIBURONCIN } from '../src/constants';
+import sharp from 'sharp';
+import { CODE_BLOCK_WIDTH, COUNT, INSTAGRAM, TIBURONCIN } from '../src/constants';
 import { GetCommentFromADPListResponse } from '../src/interfaces';
 
 const article = (n: number) => ({
@@ -88,6 +90,23 @@ describe('handlerSliceArticles', () => {
 
 	it('returns an empty string for no articles', () => {
 		expect(handlerSliceArticles([])).toBe('');
+	});
+});
+
+describe('handlerCropInstagramImage', () => {
+	// A reel cover is 9:16; next to 4:5 posts it rendered as a thin strip.
+	it('crops a 9:16 reel cover to the 4:5 of a post', async () => {
+		const reel = await sharp({
+			create: { width: 360, height: 640, channels: 3, background: '#123456' },
+		})
+			.jpeg()
+			.toBuffer();
+		const { width, height, format } = await sharp(await handlerCropInstagramImage(reel)).metadata();
+		expect({ width, height, format }).toEqual({
+			width: INSTAGRAM.WIDTH,
+			height: INSTAGRAM.HEIGHT,
+			format: 'jpeg',
+		});
 	});
 });
 
